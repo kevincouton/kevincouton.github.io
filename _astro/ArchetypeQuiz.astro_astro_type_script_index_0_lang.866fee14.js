@@ -1,0 +1,21 @@
+const g=document.querySelectorAll(".question"),t=document.getElementById("quiz-submit"),u=document.getElementById("quiz-reset"),s=document.getElementById("quiz-questions"),i=document.getElementById("quiz-results"),d=document.getElementById("result-archetype"),l=document.getElementById("result-description"),p={techlead:{name:"The Tech Lead",description:`
+				<p><strong>You're a natural coordinator and executor.</strong> You thrive when leading projects end-to-end, making technical decisions, and shipping features that users interact with.</p>
+				<p><strong>Your superpowers:</strong> Project execution, technical depth, team coordination, and stakeholder communication. You're the person who keeps things moving.</p>
+				<p><strong>Watch out for:</strong> Meeting overload and loss of deep coding time. Tech Leads can get pulled into coordination hell. Protect your maker time.</p>
+				<p><strong>Next steps:</strong> Focus on increasing your scope. Lead multi-team initiatives. Write design docs that influence beyond your immediate team.</p>
+			`},architect:{name:"The Architect",description:`
+				<p><strong>You're a systems thinker and visionary.</strong> You thrive when designing long-term architectural strategies, defining standards, and creating foundational systems.</p>
+				<p><strong>Your superpowers:</strong> Abstract thinking, long-term vision, system design, and influence through documentation. You think years ahead.</p>
+				<p><strong>Watch out for:</strong> Ivory tower syndrome. Architects can become disconnected from reality. Stay close to implementation and listen to engineers on the ground.</p>
+				<p><strong>Next steps:</strong> Build cross-organizational influence. Write RFCs that span multiple teams. Mentor other Staff engineers on architectural thinking.</p>
+			`},solver:{name:"The Solver",description:`
+				<p><strong>You're a firefighter and problem-solving specialist.</strong> You thrive in crisis mode, debugging the impossible, and rescuing failing projects.</p>
+				<p><strong>Your superpowers:</strong> Deep debugging, rapid context acquisition, calm under pressure, and breadth across systems. You're the "break glass in case of emergency" person.</p>
+				<p><strong>Watch out for:</strong> Burnout and lack of long-term ownership. Jumping between fires is exciting but exhausting. Make sure you're building, not just fixing.</p>
+				<p><strong>Next steps:</strong> Choose when to parachute in vs. when to delegate. Mentor others on debugging techniques. Consider transitioning toward architecture or tech lead for more ownership.</p>
+			`},righthand:{name:"The Right Hand",description:`
+				<p><strong>You're an organizational operator and force multiplier.</strong> You thrive when improving processes, solving organizational problems, and executing leadership's vision.</p>
+				<p><strong>Your superpowers:</strong> Organizational savvy, execution, versatility, and trust. You're the person who makes the engine run smoothly.</p>
+				<p><strong>Watch out for:</strong> Invisibility and lack of credit. Your work is often behind the scenes. Make sure your manager understands your impact.</p>
+				<p><strong>Next steps:</strong> Build visibility through artifacts (process docs, runbooks, post-mortems). Consider transitioning to engineering management—you already do much of that work.</p>
+			`}};function h(){const e=Array.from(g).every(n=>{const o=n.dataset.question;return document.querySelector(`input[name="q${o}"]:checked`)!==null});t&&(t.disabled=!e)}document.querySelectorAll('input[type="radio"]').forEach(e=>{e.addEventListener("change",h)});function m(){const e={techlead:0,architect:0,solver:0,righthand:0};g.forEach(a=>{const r=a.dataset.question,c=document.querySelector(`input[name="q${r}"]:checked`);c&&e[c.value]++});let n=0,o="techlead";for(const[a,r]of Object.entries(e))r>n&&(n=r,o=a);return o}t&&t.addEventListener("click",()=>{const e=m(),n=p[e];d&&(d.textContent=n.name),l&&(l.innerHTML=n.description),s&&(s.style.display="none"),t&&(t.style.display="none"),i&&(i.style.display="block")});u&&u.addEventListener("click",()=>{document.querySelectorAll('input[type="radio"]').forEach(e=>{e.checked=!1}),s&&(s.style.display="block"),t&&(t.style.display="block",t.disabled=!0),i&&(i.style.display="none")});

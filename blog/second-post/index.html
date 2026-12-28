@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    
+  <link rel="stylesheet" href="/_astro/about.01c714c1.css" />
+<link rel="stylesheet" href="/_astro/HeaderLink.astro_astro_type_style_index_0_lang.28ee6213.css" />
+<link rel="stylesheet" href="/_astro/index.733daece.css" />
+<link rel="stylesheet" href="/_astro/about.9e401031.css" /><script type="module">const a=(()=>typeof localStorage<"u"&&localStorage.getItem("theme")?localStorage.getItem("theme"):window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")();a==="light"?document.documentElement.setAttribute("data-theme","light"):document.documentElement.setAttribute("data-theme","dark");window.localStorage.setItem("theme",a);const m=()=>{const e=document.documentElement,t=e.getAttribute("data-theme")==="dark";e.setAttribute("data-theme",t?"light":"dark"),localStorage.setItem("theme",t?"light":"dark")};document.getElementById("theme-toggle")?.addEventListener("click",m);
+</script></head>
+  <body>
+    
+	<html lang="en" class="astro-BVZIHDZO">
+	<head>
+		<!-- Global Metadata --><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta name="generator" content="Astro v2.10.15">
+
+<!-- Canonical URL -->
+<link rel="canonical" href="https://kevincouton.github.io/blog/second-post/">
+
+<!-- Primary Meta Tags -->
+<title>Refactoring Legacy Code: A Practical Guide</title>
+<meta name="title" content="Refactoring Legacy Code: A Practical Guide">
+<meta name="description" content="Explore Martin Fowler's refactoring techniques and how to apply them to improve legacy codebases safely.">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kevincouton.github.io/blog/second-post/">
+<meta property="og:title" content="Refactoring Legacy Code: A Practical Guide">
+<meta property="og:description" content="Explore Martin Fowler's refactoring techniques and how to apply them to improve legacy codebases safely.">
+<meta property="og:image" content="https://kevincouton.github.io/placeholder-social.jpg">
+
+<!-- Twitter -->
+<meta property="twitter:card" content="summary_large_image">
+<meta property="twitter:url" content="https://kevincouton.github.io/blog/second-post/">
+<meta property="twitter:title" content="Refactoring Legacy Code: A Practical Guide">
+<meta property="twitter:description" content="Explore Martin Fowler's refactoring techniques and how to apply them to improve legacy codebases safely.">
+<meta property="twitter:image" content="https://kevincouton.github.io/placeholder-social.jpg">
+
+<!-- Google Analytics -->
+
+	</head>
+
+	<body class="astro-BVZIHDZO">
+		<header class="header astro-3EF6KSR2">
+	<div class="header__container astro-3EF6KSR2">
+		<div class="header__brand astro-3EF6KSR2">
+			<a href="/" class="header__logo astro-3EF6KSR2">
+				Kevin Couton
+			</a>
+		</div>
+		
+		<nav class="header__nav astro-3EF6KSR2">
+			<a href="/" class="astro-3EF6KSR2 astro-EIMMU3LG">
+	Home
+</a>
+			<a href="/blog" class="astro-3EF6KSR2 astro-EIMMU3LG">
+	Articles
+</a>
+			<a href="/about" class="astro-3EF6KSR2 astro-EIMMU3LG">
+	About
+</a>
+		</nav>
+		
+		<div class="header__actions astro-3EF6KSR2">
+			<a href="https://github.com/kevincouton" target="_blank" rel="noopener noreferrer" class="header__icon-link astro-3EF6KSR2" aria-label="GitHub" title="GitHub">
+				<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="astro-3EF6KSR2">
+					<path d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0110 4.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.165 20 14.418 20 10c0-5.523-4.477-10-10-10z" class="astro-3EF6KSR2"></path>
+				</svg>
+			</a>
+			<a href="/rss.xml" class="header__icon-link astro-3EF6KSR2" aria-label="RSS Feed" title="RSS Feed">
+				<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="astro-3EF6KSR2">
+					<path d="M3 3v2a12 12 0 0112 12h2A14 14 0 003 3zm0 4v2a8 8 0 018 8h2A10 10 0 003 7zm0 4v2a4 4 0 014 4h2a6 6 0 00-6-6zm2 5a2 2 0 11-4 0 2 2 0 014 0z" class="astro-3EF6KSR2"></path>
+				</svg>
+			</a>
+			<button id="theme-toggle" class="theme-toggle astro-X3PJSKD3" aria-label="Toggle dark mode" title="Toggle dark mode">
+	<svg class="theme-toggle__icon theme-toggle__icon--sun astro-X3PJSKD3" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<circle cx="10" cy="10" r="4" stroke="currentColor" stroke-width="1.5" class="astro-X3PJSKD3"></circle>
+		<path d="M10 1V3M10 17V19M19 10H17M3 10H1M16.364 16.364L14.95 14.95M5.05 5.05L3.636 3.636M16.364 3.636L14.95 5.05M5.05 14.95L3.636 16.364" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="astro-X3PJSKD3"></path>
+	</svg>
+	<svg class="theme-toggle__icon theme-toggle__icon--moon astro-X3PJSKD3" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+		<path d="M17 10.5C16 13.5 13 16 10 16C6 16 3 13 3 9C3 6 5 3 8 2C5 3 3 5.5 3 8.5C3 12 5.5 15 9 15C11.5 15 13.5 13.5 14.5 11.5C15.5 9.5 16 7.5 17 10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="astro-X3PJSKD3"></path>
+	</svg>
+</button>
+		</div>
+	</div>
+</header>
+		<main class="main-content astro-BVZIHDZO">
+			<article class="article astro-BVZIHDZO">
+				<header class="article__header astro-BVZIHDZO">
+					<div class="article__meta-top astro-BVZIHDZO">
+							<span class="category-badge category-badge--md astro-A4LQOS7Z" style="--category-color: var(--color-craftsmanship)">
+	<span class="category-badge__icon astro-A4LQOS7Z" aria-hidden="true">🛠️</span>
+	<span class="category-badge__text astro-A4LQOS7Z">Software Craftsmanship</span>
+</span>
+						</div>
+					
+					<h1 class="article__title astro-BVZIHDZO">Refactoring Legacy Code: A Practical Guide</h1>
+					
+					<div class="article__meta astro-BVZIHDZO">
+						<span class="article__author astro-BVZIHDZO">Kevin Couton</span>
+						<span class="article__separator astro-BVZIHDZO">•</span>
+						<time datetime="2022-07-21T22:00:00.000Z">
+	Jul 22, 2022
+</time>
+						
+								<span class="article__separator astro-BVZIHDZO">•</span>
+								<span class="reading-time astro-RAFWUKVT">
+	<svg class="reading-time__icon astro-RAFWUKVT" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+		<circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5" class="astro-RAFWUKVT"></circle>
+		<path d="M8 4V8L11 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" class="astro-RAFWUKVT"></path>
+	</svg>
+	<span class="reading-time__text astro-RAFWUKVT">8 min read</span>
+</span>
+							
+					</div>
+					
+					
+				</header>
+
+				<div class="article__hero astro-BVZIHDZO">
+						<img src="/placeholder-hero.jpg" alt="Refactoring Legacy Code: A Practical Guide" class="article__hero-image astro-BVZIHDZO">
+					</div>
+
+				<div class="article__content astro-BVZIHDZO">
+					
+		<h1>Refactoring Legacy Code: A Practical Guide</h1>
+		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.</p>
+<p>Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc. Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra massa massa ultricies mi.</p>
+<p>Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.</p>
+<p>Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id cursus metus aliquam eleifend mi.</p>
+<p>Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.</p>
+	
+				</div>
+
+				<footer class="article__footer astro-BVZIHDZO">
+						<div class="article__tags astro-BVZIHDZO">
+							<h3 class="article__tags-title astro-BVZIHDZO">Tags</h3>
+							<ul class="tag-list tag-list--md astro-LGA65V7I">
+		<li class="tag-list__item astro-LGA65V7I">
+				<span class="tag astro-LGA65V7I">#refactoring</span>
+			</li><li class="tag-list__item astro-LGA65V7I">
+				<span class="tag astro-LGA65V7I">#clean code</span>
+			</li><li class="tag-list__item astro-LGA65V7I">
+				<span class="tag astro-LGA65V7I">#legacy code</span>
+			</li><li class="tag-list__item astro-LGA65V7I">
+				<span class="tag astro-LGA65V7I">#martin fowler</span>
+			</li>
+	</ul>
+						</div>
+					</footer>
+			</article>
+		</main>
+		<footer class="footer astro-SZ7XMLTE">
+	<div class="footer__container astro-SZ7XMLTE">
+		<div class="footer__content astro-SZ7XMLTE">
+			<!-- About Section -->
+			<div class="footer__section astro-SZ7XMLTE">
+				<h3 class="footer__heading astro-SZ7XMLTE">Kevin Couton</h3>
+				<p class="footer__text astro-SZ7XMLTE">
+					Exploring DevOps, platform engineering, IT governance, and software craftsmanship.
+				</p>
+				<div class="footer__social astro-SZ7XMLTE">
+					<a href="https://github.com/kevincouton" target="_blank" rel="noopener noreferrer" class="footer__social-link astro-SZ7XMLTE" aria-label="GitHub">
+						<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="astro-SZ7XMLTE">
+							<path d="M10 0C4.477 0 0 4.477 0 10c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0110 4.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C17.137 18.165 20 14.418 20 10c0-5.523-4.477-10-10-10z" class="astro-SZ7XMLTE"></path>
+						</svg>
+					</a>
+					<a href="https://www.linkedin.com/in/kevincouton" target="_blank" rel="noopener noreferrer" class="footer__social-link astro-SZ7XMLTE" aria-label="LinkedIn">
+						<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="astro-SZ7XMLTE">
+							<path d="M4.5 2.5A2 2 0 012.5 4.5v11a2 2 0 002 2h11a2 2 0 002-2v-11a2 2 0 00-2-2h-11zm0 1.5h11a.5.5 0 01.5.5v11a.5.5 0 01-.5.5h-11a.5.5 0 01-.5-.5v-11a.5.5 0 01.5-.5zm2 2a1 1 0 100 2 1 1 0 000-2zm-.5 3h1v5h-1v-5zm2.5 0h1v.5c.25-.375.75-.625 1.25-.625 1.125 0 1.75.875 1.75 2V14h-1v-2.875c0-.625-.375-1.125-1-1.125s-1 .5-1 1.125V14h-1v-5z" class="astro-SZ7XMLTE"></path>
+						</svg>
+					</a>
+					<a href="/rss.xml" class="footer__social-link astro-SZ7XMLTE" aria-label="RSS Feed">
+						<svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" class="astro-SZ7XMLTE">
+							<path d="M3 3v2a12 12 0 0112 12h2A14 14 0 003 3zm0 4v2a8 8 0 018 8h2A10 10 0 003 7zm0 4v2a4 4 0 014 4h2a6 6 0 00-6-6zm2 5a2 2 0 11-4 0 2 2 0 014 0z" class="astro-SZ7XMLTE"></path>
+						</svg>
+					</a>
+				</div>
+			</div>
+
+			<!-- Categories -->
+			<div class="footer__section astro-SZ7XMLTE">
+				<h3 class="footer__heading astro-SZ7XMLTE">Categories</h3>
+				<ul class="footer__list astro-SZ7XMLTE">
+					<li class="astro-SZ7XMLTE">
+							<a href="/blog?category=devops" class="footer__link astro-SZ7XMLTE">
+								🚀 DevOps &amp; Platform Engineering
+							</a>
+						</li><li class="astro-SZ7XMLTE">
+							<a href="/blog?category=craftsmanship" class="footer__link astro-SZ7XMLTE">
+								🛠️ Software Craftsmanship
+							</a>
+						</li><li class="astro-SZ7XMLTE">
+							<a href="/blog?category=governance" class="footer__link astro-SZ7XMLTE">
+								📋 IT Governance
+							</a>
+						</li><li class="astro-SZ7XMLTE">
+							<a href="/blog?category=handbooks" class="footer__link astro-SZ7XMLTE">
+								📖 Public Handbooks
+							</a>
+						</li>
+				</ul>
+			</div>
+
+			<div class="footer__section astro-SZ7XMLTE">
+				<h3 class="footer__heading astro-SZ7XMLTE" style="visibility: hidden;">More Categories</h3>
+				<ul class="footer__list astro-SZ7XMLTE">
+					<li class="astro-SZ7XMLTE">
+							<a href="/blog?category=opensource" class="footer__link astro-SZ7XMLTE">
+								💻 Open Source
+							</a>
+						</li><li class="astro-SZ7XMLTE">
+							<a href="/blog?category=toolchains" class="footer__link astro-SZ7XMLTE">
+								🔧 IT Toolchains
+							</a>
+						</li><li class="astro-SZ7XMLTE">
+							<a href="/blog?category=security" class="footer__link astro-SZ7XMLTE">
+								🔒 Security &amp; Compliance
+							</a>
+						</li><li class="astro-SZ7XMLTE">
+							<a href="/blog?category=personal" class="footer__link astro-SZ7XMLTE">
+								🎯 Personal Development
+							</a>
+						</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="footer__bottom astro-SZ7XMLTE">
+			<p class="footer__copyright astro-SZ7XMLTE">
+				© 2026 Kevin Couton. Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="footer__link astro-SZ7XMLTE">Astro</a>.
+			</p>
+		</div>
+	</div>
+</footer>
+	</body></html>
+
+  </body></html>
