@@ -1,66 +1,159 @@
 ---
 import PostHogLayout from '../layouts/PostHogLayout.astro';
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { SITE_TITLE, SOCIAL_LINKS } from '../consts';
 ---
 
-<PostHogLayout>
-  <Layout
-    title="About Me"
-    description="Lorem ipsum dolor sit amet"
-    pubDate={new Date('August 08 2021')}
-    updatedDate={new Date('August 08 2022')}
-    heroImage="/placeholder-about.jpg"
-  >
-    <p>
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-      labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-      viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-      adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-      et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-      vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-      sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-    </p>
+<!DOCTYPE html>
+  <html lang="en">
+    <head>
+      <BaseHead
+        title={`About - ${SITE_TITLE}`}
+        description="Kevin Couton builds Rust systems with published evidence — backed by DevOps, platform engineering, and IT governance experience. Working across Shenzhen, Hong Kong, and London."
+      />
+    </head>
+    <body>
+      <PostHogLayout>
+      <Header />
+      <main class="main-content">
+        <article class="about">
+          <header class="about__header">
+            <p class="about__eyebrow">Shenzhen · Hong Kong · London</p>
+            <h1 class="about__title">About Kevin Couton</h1>
+            <p class="about__lead">
+              I build Rust systems with published evidence — ports, quantitative engines, and architecture tools where the numbers, tests, and failure cases are public.
+            </p>
+          </header>
 
-    <p>
-      Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-      tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-      blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-      porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-      massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-      Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-      bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-      massa massa ultricies mi.
-    </p>
+          <div class="about__body">
+            <p>
+              Most of my public work sits on two threads: <strong>moving real systems to Rust without breaking them</strong>, and <strong>building quantitative and infrastructure tooling whose claims you can check yourself</strong>. Rather than relying on assertions, I publish the underlying lists, CI reports, benchmarks, and interactive artifacts alongside the code.
+            </p>
 
-    <p>
-      Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-      suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-      nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-      turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-      dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-      semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-      vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-      facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-      vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-      urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-    </p>
+            <h2>What I'm building</h2>
+            <ul>
+              <li>
+                <strong><a href="https://github.com/kevincouton/awesome-rust-migrations">Awesome Rust Migrations</a></strong> — a curated, primary-source list of substantial codebases rewritten or migrated to Rust, with validation evidence (test parity, differential fuzzing, audits, benchmarks) in every entry and a searchable browser.
+              </li>
+              <li>
+                <strong><a href="https://github.com/kevincouton/rustmetrics">rustmetrics</a></strong> — one CI quality gate for Rust combining line and diff coverage, dead-code checks, function size, and unused Cargo dependencies into a single pass/fail command with JSON, Markdown, HTML, and SARIF 2.1.0 reports.
+              </li>
+              <li>
+                <strong><a href="https://github.com/kevincouton/ferrous-quant">Ferrous Quant</a></strong> — quantitative finance in idiomatic Rust: a 10-crate workspace covering domain primitives, market data providers, Interactive Brokers integration, event-driven backtesting, risk metrics, and execution.
+              </li>
+              <li>
+                <strong><a href="https://github.com/kevincouton/composable-db-kit">Composable DB Kit</a></strong> — decision and scaffolding toolkit for building databases on DataFusion and sqlparser-rs, with explicit archetypes and reference implementations.
+              </li>
+            </ul>
 
-    <p>
-      Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-      viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-      scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-      gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-      pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-      blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-      cursus metus aliquam eleifend mi.
-    </p>
+            <h2>Engineering discipline behind the code</h2>
+            <p>
+              My Rust work builds on a background in <strong>DevOps, platform engineering, and IT governance</strong> — CI/CD quality gates, engineering productivity measurement (DORA metrics), Staff+ engineering career structures, and enterprise IT frameworks such as ITIL, TOGAF, COBIT, and PRINCE2. Good systems engineering pairs working code with operational discipline and transparent evidence.
+            </p>
+            <p>
+              On the <a href="/blog">writing page</a>, I publish long-form guides paired with interactive tools — a DORA calculator and dashboard, a Staff+ career archetype quiz and flowchart, and an IT governance framework explorer.
+            </p>
 
-    <p>
-      Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-      nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-      tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-      ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-      proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-    </p>
-  </Layout>
-</PostHogLayout>
+            <h2>Elsewhere</h2>
+            <p class="about__links">
+              <a class="button button--primary" href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="button button--secondary" href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="button button--secondary" href={SOCIAL_LINKS.rss}>RSS feed</a>
+            </p>
+          </div>
+        </article>
+      </main>
+      <Footer />
+          </PostHogLayout>
+    </body>
+  </html>
+
+
+<style>
+  .main-content {
+    min-height: calc(100vh - 300px);
+    padding: var(--space-4xl) 0;
+  }
+
+  .about {
+    max-width: var(--max-width-content);
+    margin: 0 auto;
+    padding: 0 var(--space-lg);
+  }
+
+  .about__eyebrow {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 var(--space-sm);
+  }
+
+  .about__title {
+    font-size: var(--font-size-4xl);
+    margin: 0 0 var(--space-lg);
+  }
+
+  .about__lead {
+    font-size: var(--font-size-xl);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--space-2xl);
+  }
+
+  .about__body h2 {
+    margin-top: var(--space-3xl);
+    margin-bottom: var(--space-md);
+    font-size: var(--font-size-2xl);
+  }
+
+  .about__body p,
+  .about__body li {
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-loose);
+    font-size: var(--font-size-base);
+  }
+
+  .about__body ul {
+    padding-left: 1.25rem;
+  }
+
+  .about__body li {
+    margin-bottom: var(--space-md);
+  }
+
+  .about__body a {
+    color: var(--color-accent);
+  }
+
+  .about__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+  }
+
+  .button {
+    display: inline-block;
+    padding: var(--space-sm) var(--space-xl);
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+  }
+
+  .button--primary {
+    background-color: var(--color-accent);
+    color: white;
+  }
+
+  .button--secondary {
+    background-color: transparent;
+    color: var(--color-text-primary);
+    border-color: var(--color-border);
+  }
+</style>

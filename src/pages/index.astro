@@ -4,143 +4,317 @@ import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR_NAME } from '../consts';
+import { SITE_TITLE, SITE_DESCRIPTION, AUTHOR_NAME, SOCIAL_LINKS } from '../consts';
 import { getCollection } from 'astro:content';
-import { CATEGORY_LIST } from '../data/categories';
 
-// Get all blog posts, sorted by date
-const allPosts = (await getCollection('blog')).sort(
+const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
-// Get featured posts
-const featuredPosts = allPosts.filter(post => post.data.featured).slice(0, 2);
+const interactiveTools = [
+	{
+		slug: 'dora-metrics-sdlc-productivity',
+		toolType: 'Calculator & dashboard',
+		title: 'DORA Metrics Calculator & Benchmark Dashboard',
+		description: 'Model deployment frequency, lead time, MTTR, and change failure rate with an interactive calculator and team benchmark dashboard.',
+	},
+	{
+		slug: 'engineering-career-paths-staff-plus',
+		toolType: 'Quiz & flowchart',
+		title: 'Staff+ Career Path Explorer',
+		description: 'Interactive archetype quiz and career path flowchart for navigating Staff+, Principal, Tech Lead, and Engineering Manager tracks.',
+	},
+	{
+		slug: 'it-governance-frameworks-guide',
+		toolType: 'Framework explorer',
+		title: 'IT Governance Framework Explorer',
+		description: 'Visual Venn diagram and practical guide to how ITIL, TOGAF, COBIT, and PRINCE2 overlap — and when each actually fits.',
+	},
+];
 
-// Get recent posts (excluding featured)
-const recentPosts = allPosts.filter(post => !post.data.featured).slice(0, 6);
-
-// Count posts per category
-const categoryPostCounts = CATEGORY_LIST.map(category => ({
-	...category,
-	count: allPosts.filter(post => post.data.category === category.id).length
-}));
+const flagships = [
+  {
+    "name": "awesome-rust-migrations",
+    "title": "Awesome Rust Migrations",
+    "hook": "Evidence-backed list of substantial codebases migrated or rewritten to Rust \u2014 every entry cites primary-source validation such as test parity, differential fuzzing, audits, and benchmarks.",
+    "proof": [
+      "Primary-source evidence",
+      "Searchable browser",
+      "Weekly curation"
+    ],
+    "repo": "https://github.com/kevincouton/awesome-rust-migrations",
+    "url": "https://kevincouton.github.io/awesome-rust-migrations/",
+    "stars": 62
+  },
+  {
+    "name": "rustmetrics",
+    "title": "rustmetrics",
+    "hook": "Rust CI quality gate combining line & diff coverage, dead code, function size, and unused Cargo dependencies into one pass/fail command \u2014 with its own self-check report published publicly.",
+    "proof": [
+      "SARIF 2.1.0 \u00b7 Markdown \u00b7 HTML",
+      "Public self-report",
+      "Prebuilt binaries + SHA-256"
+    ],
+    "repo": "https://github.com/kevincouton/rustmetrics",
+    "url": "https://kevincouton.github.io/rustmetrics/",
+    "stars": 0
+  },
+  {
+    "name": "ferrous-quant",
+    "title": "Ferrous Quant",
+    "hook": "Quantitative finance in idiomatic Rust: a 10-crate workspace spanning domain primitives, market data, Interactive Brokers integration, event-driven backtesting, risk metrics, and execution.",
+    "proof": [
+      "10-crate workspace",
+      "Event-driven backtesting",
+      "IBKR integration"
+    ],
+    "repo": "https://github.com/kevincouton/ferrous-quant",
+    "url": "https://kevincouton.github.io/ferrous-quant/",
+    "stars": 1
+  }
+];
+const liveSites = [
+  {
+    "slug": "awesome-rust-migrations",
+    "name": "Awesome Rust Migrations",
+    "desc": "Evidence-backed catalog of substantial codebases rewritten or migrated to Rust, with a searchable browser.",
+    "keywords": "rust migrations rewrites evidence list c2rust",
+    "url": "https://kevincouton.github.io/awesome-rust-migrations/"
+  },
+  {
+    "slug": "ferrous-quant",
+    "name": "Ferrous Quant",
+    "desc": "10-crate Rust quantitative finance workspace: backtesting, risk analytics, execution, and IBKR data.",
+    "keywords": "rust quant finance trading backtesting ibkr",
+    "url": "https://kevincouton.github.io/ferrous-quant/"
+  },
+  {
+    "slug": "composable-db-kit",
+    "name": "Composable DB Kit",
+    "desc": "Decision and scaffolding toolkit for databases built on DataFusion and sqlparser-rs.",
+    "keywords": "rust database datafusion sqlparser scaffolding",
+    "url": "https://kevincouton.github.io/composable-db-kit/"
+  },
+  {
+    "slug": "rustmetrics",
+    "name": "rustmetrics",
+    "desc": "Rust CI quality gate with public self-report, coverage, dead-code, function-size, and SARIF reports.",
+    "keywords": "rust ci coverage dead code quality gate sarif",
+    "url": "https://kevincouton.github.io/rustmetrics/"
+  },
+  {
+    "slug": "simulacra",
+    "name": "Simulacra",
+    "desc": "Rust-first synthetic human simulation research — seeded, offline-replayable experiments.",
+    "keywords": "rust simulation research synthetic",
+    "url": "https://kevincouton.github.io/simulacra/"
+  },
+  {
+    "slug": "risk",
+    "name": "Risk",
+    "desc": "Dependency risk scoring on release trajectory, maintenance signals, and documentation quality.",
+    "keywords": "rust dependency risk supply chain scoring",
+    "url": "https://kevincouton.github.io/risk/"
+  },
+  {
+    "slug": "geopolitics-of-software",
+    "name": "GeoSoft TrendBoard",
+    "desc": "Open-source readiness scoring for Chinese and Asian developer ecosystems (docs, Gitee, community signals).",
+    "keywords": "geopolitics china gitee open source scoring",
+    "url": "https://kevincouton.github.io/geopolitics-of-software/"
+  },
+  {
+    "slug": "composable-slm-kit",
+    "name": "Composable SLM Kit",
+    "desc": "Decide which small language model to build, compose a minimal open-source stack, and start from a verified end-to-end reference pipeline.",
+    "keywords": "slm small language model llm rust",
+    "url": "https://kevincouton.github.io/composable-slm-kit/"
+  }
+];
+const jsonLd = {"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://kevincouton.github.io/#person", "name": "Kevin Couton", "url": "https://kevincouton.github.io/", "sameAs": ["https://github.com/kevincouton", "https://www.linkedin.com/in/kevincouton"], "knowsAbout": ["Rust programming", "DevOps", "Platform Engineering", "IT Governance", "CI/CD quality gates", "Software migration"]}, {"@type": "ItemList", "name": "Featured open-source projects by Kevin Couton", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "SoftwareSourceCode", "name": "Awesome Rust Migrations", "url": "https://kevincouton.github.io/awesome-rust-migrations/", "codeRepository": "https://github.com/kevincouton/awesome-rust-migrations", "description": "Evidence-backed list of substantial codebases migrated or rewritten to Rust — every entry cites primary-source validation such as test parity, differential fuzzing, audits, and benchmarks.", "programmingLanguage": "Rust"}}, {"@type": "ListItem", "position": 2, "item": {"@type": "SoftwareSourceCode", "name": "rustmetrics", "url": "https://kevincouton.github.io/rustmetrics/", "codeRepository": "https://github.com/kevincouton/rustmetrics", "description": "Rust CI quality gate combining line & diff coverage, dead code, function size, and unused Cargo dependencies into one pass/fail command — with its own self-check report published publicly.", "programmingLanguage": "Rust"}}, {"@type": "ListItem", "position": 3, "item": {"@type": "SoftwareSourceCode", "name": "Ferrous Quant", "url": "https://kevincouton.github.io/ferrous-quant/", "codeRepository": "https://github.com/kevincouton/ferrous-quant", "description": "Quantitative finance in idiomatic Rust: a 10-crate workspace spanning domain primitives, market data, Interactive Brokers integration, event-driven backtesting, risk metrics, and execution.", "programmingLanguage": "Rust"}}]}]};
 ---
 
-<PostHogLayout>
-  <!DOCTYPE html>
+<!DOCTYPE html>
   <html lang="en">
     <head>
-      <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+      <BaseHead title={`${SITE_TITLE} — Rust systems with published evidence`} description={SITE_DESCRIPTION} />
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
     </head>
     <body>
+      <PostHogLayout>
       <Header />
       <main class="main-content">
         <!-- Hero Section -->
         <section class="hero">
           <div class="hero__container">
-            <h1 class="hero__title">Hi, I'm {AUTHOR_NAME}</h1>
+            <p class="hero__eyebrow">Shenzhen · Hong Kong · London</p>
+            <h1 class="hero__title">Building Rust systems with published evidence.</h1>
             <p class="hero__subtitle">
-              I write about <strong>DevOps</strong>, <strong>platform engineering</strong>, and <strong>IT governance</strong>. 
-              Exploring modern infrastructure, security frameworks, and software craftsmanship.
+              I'm {AUTHOR_NAME} — I build ports, quantitative engines, and architecture tools where the numbers, tests, and failure cases are public. That work draws on hands-on <strong>DevOps</strong>, <strong>platform engineering</strong>, and <strong>IT governance</strong> discipline.
             </p>
             <div class="hero__actions">
-              <a href="/blog" class="button button--primary">Read Articles</a>
-              <a href="/about" class="button button--secondary">About Me</a>
+              <a href="#projects" class="button button--primary">Explore projects</a>
+              <a href="/blog" class="button button--secondary">Read the blog</a>
+              <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="button button--ghost">GitHub ↗</a>
             </div>
           </div>
         </section>
 
-        <!-- Projects & Live Pages -->
+        <!-- Start Here: Flagships -->
         <section class="section" id="projects">
           <div class="container">
-            <h2 class="section__title">Open-Source Projects &amp; Interactive Sites</h2>
-            <div class="projects-grid">
-                  <a href="https://kevincouton.github.io/awesome-rust-migrations/" class="project-card" target="_blank" rel="noopener">
-                    <h3 class="project-card__name">awesome-rust-migrations ↗</h3>
-                    <p class="project-card__desc">Evidence-based list of substantial codebases rewritten or migrated to Rust — searchable browser by language, status, and validation.</p>
-                  </a>
-                  <a href="https://kevincouton.github.io/ferrous-quant/" class="project-card" target="_blank" rel="noopener">
-                    <h3 class="project-card__name">Ferrous Quant ↗</h3>
-                    <p class="project-card__desc">Quantitative finance in idiomatic Rust: 10-crate workspace for backtesting, risk analytics, execution, and IBKR data.</p>
-                  </a>
-                  <a href="https://kevincouton.github.io/composable-db-kit/" class="project-card" target="_blank" rel="noopener">
-                    <h3 class="project-card__name">Composable DB Kit ↗</h3>
-                    <p class="project-card__desc">Decision and scaffolding toolkit for building databases on DataFusion and sqlparser-rs, with implementation variants.</p>
-                  </a>
-                  <a href="https://kevincouton.github.io/simulacra/" class="project-card" target="_blank" rel="noopener">
-                    <h3 class="project-card__name">Simulacra ↗</h3>
-                    <p class="project-card__desc">Simulation platform — landing page and live research mirror.</p>
-                  </a>
-                  <a href="https://kevincouton.github.io/risk/" class="project-card" target="_blank" rel="noopener">
-                    <h3 class="project-card__name">Risk ↗</h3>
-                    <p class="project-card__desc">Dependency risk scoring on release trajectory, maintenance signals, and documentation quality — green to critical verdicts.</p>
-                  </a>
-                  <a href="https://kevincouton.github.io/geopolitics-of-software/" class="project-card" target="_blank" rel="noopener">
-                    <h3 class="project-card__name">GeoSoft TrendBoard ↗</h3>
-                    <p class="project-card__desc">Asia-readiness scoring for open-source projects: Chinese docs, Gitee presence, and social/community signals.</p>
-                  </a>
-                  <a href="https://kevincouton.github.io/rustmetrics/" class="project-card" target="_blank" rel="noopener">
-                    <h3 class="project-card__name">rustmetrics ↗</h3>
-                    <p class="project-card__desc">Rust CLI aggregating test coverage, dead-code analysis, and Tree-sitter function-size metrics against CI thresholds.</p>
-                  </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- Featured Posts -->
-        {featuredPosts.length > 0 && (
-          <section class="section">
-            <div class="container">
-              <h2 class="section__title">Featured Articles</h2>
-              <div class="featured-grid">
-                {featuredPosts.map((post) => (
-                  <PostCard post={post} featured={true} />
-                ))}
+            <div class="section__header">
+              <div>
+                <p class="section__eyebrow">Start here</p>
+                <h2 class="section__title">Flagship Rust projects</h2>
               </div>
             </div>
-          </section>
-        )}
-
-        <!-- Recent Posts -->
-        <section class="section">
-          <div class="container">
-            <div class="section__header">
-              <h2 class="section__title">Recent Articles</h2>
-              <a href="/blog" class="section__link">View all →</a>
-            </div>
-            <div class="posts-grid">
-              {recentPosts.map((post) => (
-                <PostCard post={post} />
+            <div class="flagship-grid">
+              {flagships.map((project) => (
+                <article class="flagship-card">
+                  <div class="flagship-card__top">
+                    <span class="flagship-card__stars" aria-label={`${project.stars} GitHub stars`}>★ {project.stars}</span>
+                    <span class="flagship-card__lang">Rust</span>
+                  </div>
+                  <h3 class="flagship-card__name">{project.title}</h3>
+                  <p class="flagship-card__desc">{project.hook}</p>
+                  <ul class="proof-list">
+                    {project.proof.map((p) => <li>{p}</li>)}
+                  </ul>
+                  <div class="card-links">
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" class="card-link card-link--primary">Live site ↗</a>
+                    <a href={project.repo} target="_blank" rel="noopener noreferrer" class="card-link">GitHub ↗</a>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-        <!-- Categories -->
-        <section class="section section--alt">
+        <!-- Interactive Tools & Live Sites -->
+        <section class="section section--alt" id="interactive-tools">
           <div class="container">
-            <h2 class="section__title">Explore by Category</h2>
-            <div class="categories-grid">
-              {categoryPostCounts.map((category) => (
-                <a href={`/blog?category=${category.id}`} class="category-card">
-                  <div class="category-card__icon" style={`color: ${category.color}`}>
-                    {category.icon}
+            <p class="section__eyebrow">Hands-on</p>
+            <h2 class="section__title">Interactive tools &amp; live sites</h2>
+            <div class="tools-grid">
+              {interactiveTools.map((tool) => (
+                <article class="tool-card">
+                  <span class="tool-card__badge">{tool.toolType}</span>
+                  <h3 class="tool-card__title">
+                    <a href={`/blog/${tool.slug}/`}>{tool.title}</a>
+                  </h3>
+                  <p class="tool-card__desc">{tool.description}</p>
+                  <a href={`/blog/${tool.slug}/`} class="card-link card-link--primary">Open interactive guide →</a>
+                </article>
+              ))}
+            </div>
+            <div class="live-duo">
+              <article class="tool-card tool-card--compact">
+                <span class="tool-card__badge tool-card__badge--live">Live research mirror</span>
+                <h3 class="tool-card__title">Simulacra</h3>
+                <p class="tool-card__desc">Rust-first research on synthetic human simulation — synthetic data, rubrics, and seeded, offline-replayable experiments.</p>
+                <div class="card-links">
+                  <a href="https://kevincouton.github.io/simulacra/" target="_blank" rel="noopener noreferrer" class="card-link card-link--primary">Visit site ↗</a>
+                  <a href="https://github.com/kevincouton/simulacra" target="_blank" rel="noopener noreferrer" class="card-link">GitHub ↗</a>
+                </div>
+              </article>
+              <article class="tool-card tool-card--compact">
+                <span class="tool-card__badge tool-card__badge--live">Live scoring dashboard</span>
+                <h3 class="tool-card__title">GeoSoft TrendBoard</h3>
+                <p class="tool-card__desc">Tracks GitHub trending projects and scores readiness for Chinese and Asian developer ecosystems — docs, Gitee presence, and community signals.</p>
+                <div class="card-links">
+                  <a href="https://kevincouton.github.io/geopolitics-of-software/" target="_blank" rel="noopener noreferrer" class="card-link card-link--primary">Visit site ↗</a>
+                  <a href="https://github.com/kevincouton/geopolitics-of-software" target="_blank" rel="noopener noreferrer" class="card-link">GitHub ↗</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- All Project Sites -->
+        <section class="section" id="project-sites">
+          <div class="container">
+            <p class="section__eyebrow">Directory</p>
+            <h2 class="section__title">All project sites</h2>
+            <p class="section__intro">Every card below points to a live GitHub Pages site verified at build time.</p>
+
+            <div class="search-box">
+              <label for="project-search" class="search-label">Filter:</label>
+              <input
+                type="search"
+                id="project-search"
+                class="search-input"
+                                aria-label="Filter project sites"
+              />
+              <span class="search-count" id="project-search-count">{liveSites.length} sites</span>
+            </div>
+
+            <div class="projects-grid" id="project-sites-grid">
+              {liveSites.map((site) => (
+                <article
+                  class="project-card"
+                  data-search={`${site.name} ${site.desc} ${site.keywords} ${site.slug}`.toLowerCase()}
+                >
+                  <h3 class="project-card__name">
+                    <a href={site.url} target="_blank" rel="noopener noreferrer">{site.name} ↗</a>
+                  </h3>
+                  <p class="project-card__desc">{site.desc}</p>
+                  <div class="project-card__footer">
+                    <a href={site.url} target="_blank" rel="noopener noreferrer" class="project-card__url">{site.url.replace('https://', '')}</a>
+                    <a href={`https://github.com/kevincouton/${site.slug}`} target="_blank" rel="noopener noreferrer" class="card-link">Code</a>
                   </div>
-                  <h3 class="category-card__name">{category.name}</h3>
-                  <p class="category-card__description">{category.description}</p>
-                  <div class="category-card__count">
-                    {category.count} {category.count === 1 ? 'article' : 'articles'}
-                  </div>
-                </a>
+                </article>
+              ))}
+            </div>
+            <p class="empty-state" id="project-search-empty" hidden>No project sites match your filter.</p>
+          </div>
+        </section>
+
+        <!-- Writing -->
+        <section class="section section--alt" id="writing">
+          <div class="container">
+            <div class="section__header">
+              <div>
+                <p class="section__eyebrow">Essays</p>
+                <h2 class="section__title">Writing</h2>
+              </div>
+              <a href="/blog" class="section__link">All articles →</a>
+            </div>
+            <div class="posts-grid">
+              {posts.map((post) => (
+                <PostCard post={post} />
               ))}
             </div>
           </div>
         </section>
       </main>
       <Footer />
+
+      <script>
+        const searchInput = document.getElementById('project-search');
+        const cards = Array.from(document.querySelectorAll<HTMLElement>('.project-card'));
+        const countLabel = document.getElementById('project-search-count');
+        const emptyState = document.getElementById('project-search-empty');
+
+        if (searchInput) {
+          searchInput.addEventListener('input', () => {
+            const q = (searchInput as HTMLInputElement).value.trim().toLowerCase();
+            let visible = 0;
+            for (const card of cards) {
+              const haystack = card.dataset.search || '';
+              const match = !q || haystack.includes(q);
+              card.style.display = match ? '' : 'none';
+              if (match) visible++;
+            }
+            if (countLabel) countLabel.textContent = `${visible} ${visible === 1 ? 'site' : 'sites'}`;
+            if (emptyState) emptyState.hidden = visible > 0;
+          });
+        }
+      </script>
+          </PostHogLayout>
     </body>
   </html>
-</PostHogLayout>
+
 
 <style>
   .main-content {
@@ -149,28 +323,39 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
 
   /* Hero Section */
   .hero {
-    padding: var(--space-4xl) 0;
+    padding: var(--space-4xl) 0 var(--space-3xl);
     background: linear-gradient(180deg, var(--color-bg-surface) 0%, var(--color-bg-primary) 100%);
   }
 
   .hero__container {
-    max-width: var(--max-width-narrow);
+    max-width: 56rem;
     margin: 0 auto;
     padding: 0 var(--space-lg);
-    text-align: center;
+  }
+
+  .hero__eyebrow {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 var(--space-md);
   }
 
   .hero__title {
     font-size: var(--font-size-4xl);
-    margin-bottom: var(--space-lg);
+    line-height: var(--line-height-tight);
+    margin: 0 0 var(--space-lg);
     color: var(--color-text-primary);
+    max-width: 20ch;
   }
 
   .hero__subtitle {
     font-size: var(--font-size-lg);
     color: var(--color-text-secondary);
     line-height: var(--line-height-relaxed);
-    margin-bottom: var(--space-2xl);
+    margin: 0 0 var(--space-2xl);
+    max-width: 65ch;
   }
 
   .hero__subtitle strong {
@@ -181,7 +366,6 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
   .hero__actions {
     display: flex;
     gap: var(--space-md);
-    justify-content: center;
     flex-wrap: wrap;
   }
 
@@ -205,8 +389,7 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
   .button--primary:hover {
     background-color: var(--color-accent-hover);
     text-decoration: none;
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
   }
 
   .button--secondary {
@@ -215,15 +398,22 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
     border-color: var(--color-border);
   }
 
-  .button--secondary:hover {
+  .button--secondary:hover,
+  .button--ghost:hover {
     background-color: var(--color-bg-surface);
     border-color: var(--color-border-hover);
     text-decoration: none;
   }
 
+  .button--ghost {
+    background-color: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-border);
+  }
+
   /* Sections */
   .section {
-    padding: var(--space-4xl) 0;
+    padding: var(--space-3xl) 0;
   }
 
   .section--alt {
@@ -233,88 +423,299 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
   .section__header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: var(--space-2xl);
+    align-items: flex-end;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .section__header .section__title {
+    margin-bottom: 0;
+  }
+
+  .section__eyebrow {
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin: 0 0 var(--space-xs);
   }
 
   .section__title {
     font-size: var(--font-size-3xl);
-    margin: 0 0 var(--space-2xl);
+    margin: 0 0 var(--space-lg);
+  }
+
+  .section__intro {
+    color: var(--color-text-secondary);
+    margin: calc(-1 * var(--space-md)) 0 var(--space-xl);
   }
 
   .section__link {
     color: var(--color-accent);
     text-decoration: none;
     font-weight: 500;
-    transition: color var(--transition-fast);
   }
 
-  .section__link:hover {
-    color: var(--color-accent-hover);
-  }
-
-  /* Grids */
-  .featured-grid {
+  /* Flagships */
+  .flagship-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: var(--space-xl);
   }
 
-  .posts-grid {
+  .flagship-card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-xl);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid #F4662B;
+    border-radius: var(--radius-lg);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .flagship-card:hover {
+    border-color: var(--color-border-hover);
+    box-shadow: var(--shadow-md);
+  }
+
+  .flagship-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-md);
+  }
+
+  .flagship-card__stars {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: #D97706;
+  }
+
+  .flagship-card__lang {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    padding: 0.1rem var(--space-sm);
+  }
+
+  .flagship-card__name {
+    font-size: var(--font-size-xl);
+    margin: 0 0 var(--space-sm);
+  }
+
+  .flagship-card__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--space-md);
+  }
+
+  .proof-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-lg);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .proof-list li {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    background: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 0.15rem 0.45rem;
+  }
+
+  .card-links {
+    display: flex;
+    gap: var(--space-lg);
+    margin-top: auto;
+  }
+
+  .card-link {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+  }
+
+  .card-link:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  .card-link--primary {
+    color: var(--color-accent);
+  }
+
+  /* Interactive tools */
+  .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+
+  .live-duo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: var(--space-xl);
   }
 
-  .categories-grid {
+  .tool-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-xl);
+    background: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .tool-card__badge {
+    align-self: flex-start;
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-accent);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-full);
+  }
+
+  .tool-card__title {
+    font-size: var(--font-size-xl);
+    margin: 0;
+  }
+
+  .tool-card__title a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .tool-card__title a:hover {
+    color: var(--color-accent);
+  }
+
+  .tool-card__desc {
+    color: var(--color-text-secondary);
+    font-size: var(--font-size-sm);
+    line-height: var(--line-height-relaxed);
+    margin: 0 0 var(--space-sm);
+    flex: 1;
+  }
+
+  /* Project directory */
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+  }
+
+  .search-input {
+    flex: 1;
+    max-width: 34rem;
+    padding: var(--space-sm) var(--space-md);
+    font-size: var(--font-size-base);
+    color: var(--color-text-primary);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .search-input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+  }
+
+  .search-count {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-tertiary);
+    white-space: nowrap;
+  }
+
+  .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: var(--space-lg);
   }
 
-  /* Category Cards */
-  .category-card {
+  .project-card {
     display: flex;
     flex-direction: column;
-    padding: var(--space-xl);
-    background-color: var(--color-bg-primary);
+    padding: var(--space-lg);
+    background: var(--color-bg-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    text-decoration: none;
-    transition: all var(--transition-base);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease;
   }
 
-  .category-card:hover {
-    border-color: var(--color-border-hover);
-    box-shadow: var(--shadow-md);
-    transform: translateY(-4px);
+  .project-card:hover {
+    border-color: var(--color-accent);
   }
 
-  .category-card__icon {
-    font-size: 2.5rem;
-    margin-bottom: var(--space-md);
-    line-height: 1;
-  }
-
-  .category-card__name {
+  .project-card__name {
+    margin: 0 0 var(--space-xs);
     font-size: var(--font-size-lg);
-    font-weight: 600;
-    color: var(--color-text-primary);
-    margin: 0 0 var(--space-sm);
   }
 
-  .category-card__description {
+  .project-card__name a {
+    color: var(--color-text-primary);
+    text-decoration: none;
+  }
+
+  .project-card__name a:hover {
+    color: var(--color-accent);
+  }
+
+  .project-card__desc {
+    margin: 0 0 var(--space-md);
     font-size: var(--font-size-sm);
     color: var(--color-text-secondary);
     line-height: var(--line-height-relaxed);
-    margin: 0 0 var(--space-md);
     flex: 1;
   }
 
-  .category-card__count {
-    font-size: var(--font-size-sm);
+  .project-card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-sm);
+    font-size: var(--font-size-xs);
+  }
+
+  .project-card__url {
     color: var(--color-text-tertiary);
-    font-weight: 500;
+    font-family: var(--font-mono);
+    text-decoration: none;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .project-card__url:hover {
+    color: var(--color-accent);
+  }
+
+  .empty-state {
+    color: var(--color-text-secondary);
+    font-style: italic;
+  }
+
+  /* Posts */
+  .posts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-xl);
   }
 
   @media (max-width: 768px) {
@@ -322,51 +723,12 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
       padding: var(--space-3xl) 0;
     }
 
-    .hero__title {
-      font-size: var(--font-size-3xl);
-    }
-
     .section {
       padding: var(--space-3xl) 0;
     }
 
-    .featured-grid,
-    .posts-grid,
-    .categories-grid {
+    .posts-grid {
       grid-template-columns: 1fr;
     }
-  }
-
-  /* Projects & Pages */
-  .projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 1.25rem;
-    margin-top: 1.5rem;
-  }
-  .project-card {
-    display: block;
-    padding: 1.25rem 1.4rem;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    text-decoration: none;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-  .project-card:hover {
-    border-color: var(--color-border-hover);
-    text-decoration: none;
-    transform: translateY(-2px);
-  }
-  .project-card__name {
-    margin: 0 0 0.5rem;
-    font-size: var(--font-size-lg);
-    color: var(--color-text-primary);
-  }
-  .project-card__desc {
-    margin: 0;
-    font-size: var(--font-size-sm);
-    color: var(--color-text-secondary);
-    line-height: var(--line-height-relaxed);
   }
 </style>
