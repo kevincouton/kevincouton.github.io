@@ -50,6 +50,43 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
           </div>
         </section>
 
+        <!-- Projects & Live Pages -->
+        <section class="section" id="projects">
+          <div class="container">
+            <h2 class="section__title">Open-Source Projects &amp; Interactive Sites</h2>
+            <div class="projects-grid">
+                  <a href="https://kevincouton.github.io/awesome-rust-migrations/" class="project-card" target="_blank" rel="noopener">
+                    <h3 class="project-card__name">awesome-rust-migrations ↗</h3>
+                    <p class="project-card__desc">Evidence-based list of substantial codebases rewritten or migrated to Rust — searchable browser by language, status, and validation.</p>
+                  </a>
+                  <a href="https://kevincouton.github.io/ferrous-quant/" class="project-card" target="_blank" rel="noopener">
+                    <h3 class="project-card__name">Ferrous Quant ↗</h3>
+                    <p class="project-card__desc">Quantitative finance in idiomatic Rust: 10-crate workspace for backtesting, risk analytics, execution, and IBKR data.</p>
+                  </a>
+                  <a href="https://kevincouton.github.io/composable-db-kit/" class="project-card" target="_blank" rel="noopener">
+                    <h3 class="project-card__name">Composable DB Kit ↗</h3>
+                    <p class="project-card__desc">Decision and scaffolding toolkit for building databases on DataFusion and sqlparser-rs, with implementation variants.</p>
+                  </a>
+                  <a href="https://kevincouton.github.io/simulacra/" class="project-card" target="_blank" rel="noopener">
+                    <h3 class="project-card__name">Simulacra ↗</h3>
+                    <p class="project-card__desc">Simulation platform — landing page and live research mirror.</p>
+                  </a>
+                  <a href="https://kevincouton.github.io/risk/" class="project-card" target="_blank" rel="noopener">
+                    <h3 class="project-card__name">Risk ↗</h3>
+                    <p class="project-card__desc">Dependency risk scoring on release trajectory, maintenance signals, and documentation quality — green to critical verdicts.</p>
+                  </a>
+                  <a href="https://kevincouton.github.io/geopolitics-of-software/" class="project-card" target="_blank" rel="noopener">
+                    <h3 class="project-card__name">GeoSoft TrendBoard ↗</h3>
+                    <p class="project-card__desc">Asia-readiness scoring for open-source projects: Chinese docs, Gitee presence, and social/community signals.</p>
+                  </a>
+                  <a href="https://kevincouton.github.io/rustmetrics/" class="project-card" target="_blank" rel="noopener">
+                    <h3 class="project-card__name">rustmetrics ↗</h3>
+                    <p class="project-card__desc">Rust CLI aggregating test coverage, dead-code analysis, and Tree-sitter function-size metrics against CI thresholds.</p>
+                  </a>
+            </div>
+          </div>
+        </section>
+
         <!-- Featured Posts -->
         {featuredPosts.length > 0 && (
           <section class="section">
@@ -298,5 +335,38 @@ const categoryPostCounts = CATEGORY_LIST.map(category => ({
     .categories-grid {
       grid-template-columns: 1fr;
     }
+  }
+
+  /* Projects & Pages */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .project-card {
+    display: block;
+    padding: 1.25rem 1.4rem;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+  .project-card:hover {
+    border-color: var(--color-border-hover);
+    text-decoration: none;
+    transform: translateY(-2px);
+  }
+  .project-card__name {
+    margin: 0 0 0.5rem;
+    font-size: var(--font-size-lg);
+    color: var(--color-text-primary);
+  }
+  .project-card__desc {
+    margin: 0;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    line-height: var(--line-height-relaxed);
   }
 </style>
