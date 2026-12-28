@@ -4,40 +4,86 @@ import BaseHead from '../../components/BaseHead.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import PostCard from '../../components/PostCard.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../../consts';
+import { SITE_TITLE } from '../../consts';
+import { CATEGORY_LIST } from '../../data/categories';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog')).sort(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+const activeCategories = CATEGORY_LIST.filter((category) =>
+	posts.some((post) => post.data.category === category.id)
+);
+const pageDescription = 'In-depth articles and interactive tools on Rust engineering, DevOps, platform engineering, and IT governance.';
 ---
 
-<PostHogLayout>
-	<!DOCTYPE html>
+<!DOCTYPE html>
 	<html lang="en">
 		<head>
-			<BaseHead title={`Articles - ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
+			<BaseHead title={`Articles - ${SITE_TITLE}`} description={pageDescription} />
 		</head>
 		<body>
+      <PostHogLayout>
 			<Header />
 			<main class="main-content">
 				<div class="container">
 					<header class="page-header">
-						<h1 class="page-title">All Articles</h1>
+						<h1 class="page-title">Writing &amp; Interactive Tools</h1>
 						<p class="page-description">
-							Explore {posts.length} articles about DevOps, software craftsmanship, IT governance, and more.
+							{posts.length} long-form pieces with working calculators, dashboards, and diagrams — spanning DevOps, engineering careers, and IT governance.
 						</p>
 					</header>
 
-					<div class="posts-grid">
+					<div class="filter-bar" role="group" aria-label="Filter articles by topic">
+						<button type="button" class="filter-btn is-active" data-filter="all">All ({posts.length})</button>
+						{activeCategories.map((category) => (
+							<button type="button" class="filter-btn" data-filter={category.id}>
+								{category.icon} {category.name}
+							</button>
+						))}
+					</div>
+
+					<div class="posts-grid" id="posts-grid">
 						{posts.map((post) => (
-							<PostCard post={post} featured={post.data.featured} />
+							<div class="post-item" data-category={post.data.category}>
+								<PostCard post={post} featured={post.data.featured} />
+							</div>
 						))}
 					</div>
 				</div>
 			</main>
 			<Footer />
-		</body>
+
+			<script>
+				const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
+				const items = Array.from(document.querySelectorAll<HTMLElement>('.post-item'));
+
+				function applyFilter(category: string) {
+					const valid = buttons.some((b) => b.dataset.filter === category);
+					const target = valid ? category : 'all';
+					for (const btn of buttons) {
+						btn.classList.toggle('is-active', btn.dataset.filter === target);
+					}
+					for (const item of items) {
+						item.style.display = target === 'all' || item.dataset.category === target ? '' : 'none';
+					}
+				}
+
+				for (const btn of buttons) {
+					btn.addEventListener('click', () => {
+						const cat = btn.dataset.filter || 'all';
+						applyFilter(cat);
+						const url = new URL(window.location.href);
+						if (cat === 'all') url.searchParams.delete('category');
+						else url.searchParams.set('category', cat);
+						window.history.replaceState({}, '', url);
+					});
+				}
+
+				applyFilter(new URLSearchParams(window.location.search).get('category') || 'all');
+			</script>
+		      </PostHogLayout>
+    </body>
 	</html>
 
 	<style>
@@ -48,7 +94,7 @@ const posts = (await getCollection('blog')).sort(
 
 		.page-header {
 			max-width: var(--max-width-content);
-			margin: 0 auto var(--space-4xl);
+			margin: 0 auto var(--space-2xl);
 			text-align: center;
 		}
 
@@ -62,6 +108,31 @@ const posts = (await getCollection('blog')).sort(
 			font-size: var(--font-size-lg);
 			color: var(--color-text-secondary);
 			margin: 0;
+		}
+
+		.filter-bar {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: var(--space-sm);
+			margin-bottom: var(--space-3xl);
+		}
+
+		.filter-btn {
+			padding: var(--space-xs) var(--space-md);
+			border-radius: var(--radius-full);
+			border: 1px solid var(--color-border);
+			background: var(--color-bg-surface);
+			color: var(--color-text-secondary);
+			font-size: var(--font-size-sm);
+			cursor: pointer;
+			transition: all var(--transition-fast);
+		}
+
+		.filter-btn:hover,
+		.filter-btn.is-active {
+			border-color: var(--color-accent);
+			color: var(--color-accent);
 		}
 
 		.posts-grid {
@@ -84,4 +155,4 @@ const posts = (await getCollection('blog')).sort(
 			}
 		}
 	</style>
-</PostHogLayout>
+

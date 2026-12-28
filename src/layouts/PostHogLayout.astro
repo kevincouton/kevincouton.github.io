@@ -1,11 +1,5 @@
 ---
-import PostHog from '../components/posthog.astro';
+// Wraps pages with analytics support. The EU PostHog script itself is rendered
+// inside <head> via BaseHead.astro so we never emit nested <html>/<body> tags.
 ---
-<html>
-  <head>
-    <PostHog />
-  </head>
-  <body>
-    <slot />
-  </body>
-</html>
+<slot />

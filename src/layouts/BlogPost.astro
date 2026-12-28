@@ -17,7 +17,7 @@ const { title, description, pubDate, updatedDate, heroImage, category, tags, rea
 
 <html lang="en">
 	<head>
-		<BaseHead title={title} description={description} />
+		<BaseHead title={title} description={description} image={heroImage || undefined} ogType="article" />
 	</head>
 
 	<body>
@@ -52,11 +52,6 @@ const { title, description, pubDate, updatedDate, heroImage, category, tags, rea
 					)}
 				</header>
 
-				{heroImage && (
-					<div class="article__hero">
-						<img src={heroImage} alt={title} class="article__hero-image" />
-					</div>
-				)}
 
 				<div class="article__content">
 					<slot />
@@ -131,17 +126,6 @@ const { title, description, pubDate, updatedDate, heroImage, category, tags, rea
 		font-style: italic;
 	}
 
-	.article__hero {
-		margin-bottom: var(--space-3xl);
-		border-radius: var(--radius-lg);
-		overflow: hidden;
-	}
-
-	.article__hero-image {
-		width: 100%;
-		height: auto;
-		display: block;
-	}
 
 	.article__content {
 		margin-bottom: var(--space-4xl);
